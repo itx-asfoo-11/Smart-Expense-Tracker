@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker - Premium Finance Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">💰</div>
+            <h2>Expense Tracker</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a></li>
+            <li><a href="#transactions" class="nav-link" data-section="transactions">
+                <span class="nav-icon">📝</span>
+                <span>Transactions</span>
+            </a></li>
+            <li><a href="#analytics" class="nav-link" data-section="analytics">
+                <span class="nav-icon">📈</span>
+                <span>Analytics</span>
+            </a></li>
+            <li><a href="#settings" class="nav-link" data-section="settings">
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>Smart Finance Dashboard</h1>
+                <p class="header-subtitle">Track, analyze, and manage your finances effortlessly</p>
+            </div>
+            <div class="header-right">
+                <select id="currencySelect" class="currency-selector">
+                    <option value="PKR">PKR - Pakistan</option>
+                    <option value="USD">USD - United States</option>
+                    <option value="EUR">EUR - Europe</option>
+                    <option value="KRW">KRW - South Korea</option>
+                    <option value="INR">INR - India</option>
+                    <option value="GBP">GBP - United Kingdom</option>
+                </select>
+                <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">🌙</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="dashboard-grid">
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="card balance-card">
+                        <div class="card-header">
+                            <h3>Total Balance</h3>
+                            <span class="icon">💼</span>
+                        </div>
+                        <div class="card-amount" id="totalBalance">0.00</div>
+                        <div class="card-currency" id="balanceCurrency">PKR</div>
+                    </div>
+
+                    <div class="card income-card">
+                        <div class="card-header">
+                            <h3>Total Income</h3>
+                            <span class="icon">📈</span>
+                        </div>
+                        <div class="card-amount" id="totalIncome">0.00</div>
+                        <div class="card-currency" id="incomeCurrency">PKR</div>
+                    </div>
+
+                    <div class="card expense-card">
+                        <div class="card-header">
+                            <h3>Total Expenses</h3>
+                            <span class="icon">📉</span>
+                        </div>
+                        <div class="card-amount" id="totalExpense">0.00</div>
+                        <div class="card-currency" id="expenseCurrency">PKR</div>
+                    </div>
+
+                    <div class="card budget-card">
+                        <div class="card-header">
+                            <h3>Budget Status</h3>
+                            <span class="icon">🎯</span>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="budgetFill"></div>
+                            </div>
+                            <div class="budget-text">
+                                <span id="budgetUsed">0.00</span> / <span id="budgetLimit">5000</span>
+                            </div>
+                            <div class="budget-percentage" id="budgetPercentage">0%</div>
+                        </div>
+                        <div id="budgetWarning" class="budget-warning"></div>
+                    </div>
+
+                    <div class="card savings-card">
+                        <div class="card-header">
+                            <h3>Savings Rate</h3>
+                            <span class="icon">💎</span>
+                        </div>
+                        <div class="card-amount" id="savingsPercentage">0%</div>
+                        <div class="card-currency">of income saved</div>
+                    </div>
+
+                    <div class="card spending-card">
+                        <div class="card-header">
+                            <h3>Spending Ratio</h3>
+                            <span class="icon">💰</span>
+                        </div>
+                        <div class="card-amount" id="spendingPercentage">0%</div>
+                        <div class="card-currency">of income spent</div>
+                    </div>
+                </div>
+
+                <!-- Quick Add Transaction -->
+                <div class="quick-add-section">
+                    <h2>Quick Add Transaction</h2>
+                    <form id="transactionForm" class="transaction-form">
+                        <div class="form-group">
+                            <label for="title">Description</label>
+                            <input type="text" id="title" placeholder="e.g., Coffee, Salary, Freelance project" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amount">Amount</label>
+                                <input type="number" id="amount" placeholder="0.00" step="0.01" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="type">Type</label>
+                                <select id="type" required>
+                                    <option value="expense">Expense</option>
+                                    <option value="income">Income</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <select id="category" required>
+                                    <option value="">Select Category</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="date">Date</label>
+                                <input type="date" id="date" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-icon">➕</span>
+                            <span>Add Transaction</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-transactions">
+                    <div class="section-header">
+                        <h2>Recent Transactions</h2>
+                        <a href="#transactions" class="view-all">View All →</a>
+                    </div>
+                    <div id="recentTransList" class="transactions-list">
+                        <div class="empty-state">
+                            <div class="empty-icon">💸</div>
+                            <p>No transactions yet</p>
+                            <small>Add your first transaction to get started</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transactions Section -->
+        <section id="transactions" class="section">
+            <div class="transactions-container">
+                <div class="section-header">
+                    <h2>Transaction History</h2>
+                    <div class="search-filter">
+                        <input type="text" id="searchInput" placeholder="🔍 Search transactions..." class="search-box">
+                        <select id="filterType" class="filter-select">
+                            <option value="">All Types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                        <select id="filterCategory" class="filter-select">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="filterDate" class="filter-select">
+                            <option value="">All Dates</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="allTransList" class="transactions-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <p>No transactions found</p>
+                        <small>Your transactions will appear here</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="section">
+            <div class="analytics-container">
+                <div class="section-header">
+                    <h2>Analytics & Insights</h2>
+                    <div class="chart-controls">
+                        <button class="chart-btn active" data-chart="pie">Pie</button>
+                        <button class="chart-btn" data-chart="bar">Bar</button>
+                        <button class="chart-btn" data-chart="doughnut">Doughnut</button>
+                        <button class="chart-btn" data-chart="line">Line</button>
+                    </div>
+                </div>
+
+                <div class="analytics-stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Income</div>
+                        <div class="stat-value" id="analyticsTotalIncome">0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Expenses</div>
+                        <div class="stat-value" id="analyticsTotalExpense">0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Net Savings</div>
+                        <div class="stat-value" id="analyticsNetSavings">0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Monthly</div>
+                        <div class="stat-value" id="analyticsAvgMonthly">0.00</div>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <h3>Income vs Expense</h3>
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Category Breakdown</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div class="chart-card full-width">
+                        <h3>12-Month Trend</h3>
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="section">
+            <div class="settings-container">
+                <div class="settings-card">
+                    <h2>💰 Budget Management</h2>
+                    <div class="form-group">
+                        <label for="budgetLimitInput">Monthly Budget Limit</label>
+                        <div class="budget-input-group">
+                            <input type="number" id="budgetLimitInput" placeholder="Enter budget limit" step="100" min="0">
+                            <button id="saveBudget" class="btn btn-primary">Save Budget</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h2>📊 Data Management</h2>
+                    <div class="button-group">
+                        <button id="exportData" class="btn btn-secondary">📥 Export Data</button>
+                        <button id="clearData" class="btn btn-danger">🗑️ Clear All Data</button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h2>ℹ️ About</h2>
+                    <div class="info-content">
+                        <h3>Smart Expense Tracker v2.0</h3>
+                        <p>A premium, beginner-friendly finance management dashboard.</p>
+                        <p>✨ All data is stored locally on your device for maximum privacy.</p>
+                        <p>🔒 No data is ever sent to any server.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
